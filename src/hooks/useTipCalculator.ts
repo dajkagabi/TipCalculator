@@ -1,0 +1,93 @@
+import { useMemo, useState } from 'react';
+
+import { CURRENCIES, DEFAULT_CURRENCY } from '@/constants/currencies';
+import {
+  DEFAULT_TIP,
+  MAX_BILL,
+  MAX_PEOPLE,
+  MAX_TIP,
+  MIN_PEOPLE,
+} from '@/constants/limits';
+import type { Currency } from '@/types';
+import { calculateTip } from '../utils/calculation';
+import { parseNumberInput, sanitizeNumberInput } from '../utils/sanitizeNumberInput';
+
+export const useTipCalculator = () => {
+  // A beviteli mezők szövegként tárolódnak, mert a felhasználó szöveget gépel
+  const [billAmount, setBillAmount] = useState('');
+  const [tipInput, setTipInput] = useState(String(DEFAULT_TIP));
+  const [peopleCount, setPeopleCount] = useState(MIN_PEOPLE);
+  const [currency, setCurrency] = useState<Currency>(DEFAULT_CURRENCY);
+
+  // Szövegből szám (üres mező -> null, beírt nulla -> 0)
+  const bill = parseNumberInput(billAmount);
+  const tipPercentage = parseNumberInput(tipInput);
+
+  const changeBill = (text: string) => {
+    const cleaned = sanitizeNumberInput(text);
+    const value = parseNumberInput(cleaned);
+
+    // Túl nagy számot nem fogadunk el, a mező marad a régi értéken
+    if (value !== null && value > MAX_BILL) {
+      return;
+    }
+    setBillAmount(cleaned);
+  };
+
+  // Egyedi százalék gépelése és a gyorsgombok is ezt használják
+  const changeTip = (text: string) => {
+    const cleaned = sanitizeNumberInput(text);
+    const value = parseNumberInput(cleaned);
+
+    if (value !== null && value > MAX_TIP) {
+      return;
+    }
+    setTipInput(cleaned);
+  };
+
+  const incrementPeople = () => {
+    setPeopleCount((current) => Math.min(current + 1, MAX_PEOPLE));
+  };
+
+  const decrementPeople = () => {
+    setPeopleCount((current) => Math.max(current - 1, MIN_PEOPLE));
+  };
+
+  // A pénznem megmarad, mert az egy beállítás, nem a számítás része
+  const reset = () => {
+    setBillAmount('');
+    setTipInput(String(DEFAULT_TIP));
+    setPeopleCount(MIN_PEOPLE);
+  };
+
+  const result = useMemo(() => {
+    // Amíg a számla vagy a borravaló üres, nincs mit számolni
+    if (bill === null || tipPercentage === null) {
+      return null;
+    }
+
+    return calculateTip(
+      bill,
+      tipPercentage,
+      peopleCount,
+      CURRENCIES[currency].decimals,
+    );
+  }, [bill, tipPercentage, peopleCount, currency]);
+
+  return {
+    billAmount,
+    changeBill,
+    tipInput,
+    tipPercentage,
+    changeTip,
+    peopleCount,
+    incrementPeople,
+    decrementPeople,
+    canIncrementPeople: peopleCount < MAX_PEOPLE,
+    canDecrementPeople: peopleCount > MIN_PEOPLE,
+    currency,
+    setCurrency,
+    reset,
+    result,
+  };
+};
