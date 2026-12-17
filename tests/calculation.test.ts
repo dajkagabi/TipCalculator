@@ -6,7 +6,8 @@ describe('calculateTip', () => {
 
         expect(result.tipAmount).toBe(1875);
         expect(result.totalAmount).toBe(14375);
-        expect(result.perPersonAmount).toBe(7188); // 7187,5 felfelé kerekítve
+        // 7187,5 felfelé kerekítve
+        expect(result.perPersonAmount).toBe(7188);
     });
 
     it('euróban két tizedesre kerekít', () => {

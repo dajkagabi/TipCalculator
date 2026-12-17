@@ -4,12 +4,18 @@ describe('sanitizeNumberInput', () => {
         ['', ''],
         ['0', '0'],
         ['12', '12'],
-        ['12,5', '12.5'],   // vessző -> pont
-        ['-5', '5'],        // mínusz eldobva
-        ['abc', ''],        // betűk eldobva
-        ['12a3', '123'],    // betű a szám közben
-        ['1.2.3', '1.23'],  // csak egy tizedespont
-        ['12.', '12.'],     // gépelés közben maradhat a pont
+        // vessző -> pont
+        ['12,5', '12.5'],
+        // mínusz eldobva
+        ['-5', '5'],
+        // betűk eldobva
+        ['abc', ''],
+        // betű a szám közben
+        ['12a3', '123'],
+        // csak egy tizedespont
+        ['1.2.3', '1.23'],
+        // gépelés közben maradhat a pont
+        ['12.', '12.'],
     ])('"%s" -> "%s"', (input, expected) => {
         expect(sanitizeNumberInput(input)).toBe(expected);
     });

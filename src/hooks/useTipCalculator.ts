@@ -16,6 +16,7 @@ export const useTipCalculator = () => {
   // A beviteli mezők szövegként tárolódnak, mert a felhasználó szöveget gépel
   const [billAmount, setBillAmount] = useState('');
   const [tipInput, setTipInput] = useState(String(DEFAULT_TIP));
+  const [isCustomTip, setIsCustomTip] = useState(false);
   const [peopleCount, setPeopleCount] = useState(MIN_PEOPLE);
   const [currency, setCurrency] = useState<Currency>(DEFAULT_CURRENCY);
 
@@ -34,7 +35,7 @@ export const useTipCalculator = () => {
     setBillAmount(cleaned);
   };
 
-  // Egyedi százalék gépelése és a gyorsgombok is ezt használják
+  // Az egyedi százalék mezőbe gépelés
   const changeTip = (text: string) => {
     const cleaned = sanitizeNumberInput(text);
     const value = parseNumberInput(cleaned);
@@ -43,6 +44,13 @@ export const useTipCalculator = () => {
       return;
     }
     setTipInput(cleaned);
+    setIsCustomTip(true);
+  };
+
+  // Gyorsgomb (10 / 15 / 20 %) megnyomása
+  const selectTipPreset = (percent: number) => {
+    setTipInput(String(percent));
+    setIsCustomTip(false);
   };
 
   const incrementPeople = () => {
@@ -57,6 +65,7 @@ export const useTipCalculator = () => {
   const reset = () => {
     setBillAmount('');
     setTipInput(String(DEFAULT_TIP));
+    setIsCustomTip(false);
     setPeopleCount(MIN_PEOPLE);
   };
 
@@ -78,8 +87,10 @@ export const useTipCalculator = () => {
     billAmount,
     changeBill,
     tipInput,
+    isCustomTip,
     tipPercentage,
     changeTip,
+    selectTipPreset,
     peopleCount,
     incrementPeople,
     decrementPeople,
