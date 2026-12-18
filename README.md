@@ -22,9 +22,10 @@ Az **TipCalculator** egy React Native és Expo alapú borravaló-kalkulátor. Se
 
 ## Rendszerkövetelmények
 
-- Node.js 18 vagy újabb
+- Node.js 26 vagy újabb
 - npm
 - Android Studio és/vagy egy fizikai Android eszköz
+- SDK 58
 - iOS fejlesztéshez macOS, Xcode és/vagy fizikai iPhone szükséges
 
 Windows rendszeren az Android használata a legegyszerűbb.
