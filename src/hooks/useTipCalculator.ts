@@ -61,13 +61,22 @@ export const useTipCalculator = () => {
     setPeopleCount((current) => Math.max(current - 1, MIN_PEOPLE));
   };
 
-  // A pénznem megmarad, mert az egy beállítás, nem a számítás része
+  // A pénznem megmarad a beállításokban,
+  //  nem resetelődik, ezért nincs resetCurrency
   const reset = () => {
     setBillAmount('');
     setTipInput(String(DEFAULT_TIP));
     setIsCustomTip(false);
     setPeopleCount(MIN_PEOPLE);
   };
+
+  // Igaz, ha bármi eltér az alapértékektől,
+  //  tehát van mit visszaállítani
+  const canReset =
+    billAmount !== '' ||
+    isCustomTip ||
+    tipInput !== String(DEFAULT_TIP) ||
+    peopleCount !== MIN_PEOPLE;
 
   const result = useMemo(() => {
     // Amíg a számla vagy a borravaló üres, nincs mit számolni
@@ -98,6 +107,7 @@ export const useTipCalculator = () => {
     canDecrementPeople: peopleCount > MIN_PEOPLE,
     currency,
     setCurrency,
+    canReset,
     reset,
     result,
   };

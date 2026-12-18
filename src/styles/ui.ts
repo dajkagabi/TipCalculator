@@ -15,7 +15,7 @@ export const cx = (...parts: ClassValue[]): string =>
     parts.filter(Boolean).join(' ');
 
 // A placeholder színe prop, nem osztály, ezért itt van megadva.
-const placeholder = { light: '#000099', dark: '#9999ff' } as const;
+const placeholder = { light: '#8c4f0d', dark: '#f2b573' } as const;
 
 export const usePlaceholderColor = (): string =>
     useColorScheme() === 'dark' ? placeholder.dark : placeholder.light;
@@ -52,6 +52,11 @@ export const ui = {
     stepButton:
         'h-12 w-12 items-center justify-center rounded-full bg-brand-100 active:bg-brand-200 dark:bg-brand-950 dark:active:bg-brand-800',
     stepButtonText: 'text-2xl font-semibold text-brand-950 dark:text-brand-100',
+
+    // Reset gomb 
+    resetButton:
+        'h-12 items-center justify-center rounded-xl border-2 border-brand-800 dark:border-brand-400',
+    resetButtonText: 'text-base font-semibold text-brand-800 dark:text-brand-400',
 
     // Állapotok
     disabled: 'opacity-40',
